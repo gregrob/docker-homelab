@@ -46,4 +46,5 @@ services:
       #- /dev/dri/renderD128:/dev/dri/renderD128 # hw transcoding
 
     environment:
-      JELLYFIN_PublishedServerUrl: http://jellyfin.home.gregrob.net:8096
+      #JELLYFIN_PublishedServerUrl: http://jellyfin.home.gregrob.net:8096
+      JELLYFIN_PublishedServerUrl: https://jellyfin.gregrob.net
