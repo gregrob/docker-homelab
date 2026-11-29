@@ -268,9 +268,9 @@
 - Media & Video:
     - Jellyfin:
         icon: jellyfin.png
-        href: &jellyfin_home_url http://jellyfin.home.gregrob.net:8096/
+        href: &jellyfin_home_url https://jellyfin.gregrob.net/
         description: Media server and streaming
-        siteMonitor: &jellyfin_apps_url http://jellyfin.apps.gregrob.net:8096/
+        siteMonitor: &jellyfin_apps_url http://jellyfin.cntr.gregrob.net:8096/
         statusStyle: "dot"
         widget:
             type: jellyfin
