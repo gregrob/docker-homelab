@@ -268,13 +268,13 @@
 - Media & Video:
     - Jellyfin:
         icon: jellyfin.png
-        href: &jellyfin_home_url https://jellyfin.gregrob.net/
+        href: &jellyfin_proxy_url https://jellyfin.gregrob.net/
         description: Media server and streaming
-        siteMonitor: &jellyfin_apps_url http://jellyfin.cntr.gregrob.net:8096/
+        siteMonitor: &jellyfin_url http://jellyfin.cntr.gregrob.net:8096/
         statusStyle: "dot"
         widget:
             type: jellyfin
-            url: *jellyfin_apps_url
+            url: *jellyfin_url
             key: "{{HOMEPAGE_VAR_JELLYFIN_KEY}}"
             version: 2
             enableBlocks: true
