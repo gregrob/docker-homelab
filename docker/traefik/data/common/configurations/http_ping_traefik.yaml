@@ -1,0 +1,16 @@
+# =============================================================================
+# HEALTHCHECK PING - exposes ping@internal on a reachable entrypoint
+#
+# Keeps the internal :8080 "traefik" entrypoint unpublished while letting
+# Homepage probe /ping over HTTPS using the existing *.gregrob.net wildcard cert.
+# Do not attach auth or redirect middlewares to this router.
+# =============================================================================
+http:
+  routers:
+    ping-internal:
+      entryPoints:
+        - "https-local"
+      rule: "Host(`traefik.gregrob.net`) && Path(`/ping`)"
+      tls: {}
+      service: ping@internal
+      
