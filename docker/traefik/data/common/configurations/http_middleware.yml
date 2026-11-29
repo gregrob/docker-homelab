@@ -26,18 +26,35 @@ http:
           - "172.16.0.0/12"
           - "192.168.0.0/16"
 
-    # Security headers. Differences from the old "default-headers":
+    # Shared security baseline: HSTS, MIME-sniffing protection, and referrer
+    # policy. Kept separate from framing so Jellyfin can use this directly
+    # without inheriting X-Frame-Options.
+    base-security-headers:
+      headers:
+        contentTypeNosniff: true
+        forceSTSHeader: true
+        stsIncludeSubdomains: true
+        stsSeconds: 15552000
+        referrerPolicy: "strict-origin-when-cross-origin"
+
+    # Framing protection only: blocks embedding in iframes outside same origin.
+    # Omitted for Jellyfin so LG TV and other embedding clients can render UI.
+    frame-sameorigin:
+      headers:
+        customFrameOptionsValue: SAMEORIGIN
+
+    # Standard security headers bundle (base headers + SAMEORIGIN framing).
+    # Differences from the old "default-headers":
     #  - dropped frameDeny (customFrameOptionsValue always overrode it anyway)
     #  - dropped browserXssFilter (X-XSS-Protection is obsolete)
     #  - dropped stsPreload (opts every subdomain into browser preload lists)
     #  - dropped X-Forwarded-Proto request header (Traefik already sets it)
+    #  - added referrerPolicy to limit cross-origin path leakage
     default-headers:
-      headers:
-        contentTypeNosniff: true
-        customFrameOptionsValue: SAMEORIGIN
-        forceSTSHeader: true
-        stsIncludeSubdomains: true
-        stsSeconds: 15552000
+      chain:
+        middlewares:
+          - base-security-headers
+          - frame-sameorigin
 
     # --- Authentik (PLACEHOLDER - not attached to anything yet) ---------------
     # forwardAuth to the Authentik (embedded) outpost. Replace the address with
@@ -67,6 +84,12 @@ http:
         middlewares:
           - internal-only
           - default-headers
+
+    jellyfin-chain:
+      chain:
+        middlewares:
+          - internal-only
+          - base-security-headers
 
     public-app:
       chain:
