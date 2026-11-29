@@ -147,11 +147,14 @@
         siteMonitor: &traefik_ping_url https://traefik.gregrob.net/ping
         statusStyle: "dot"
 
+    # The health check of whoami can be toggled with:
+    #   FAIL: curl -X POST -d "503" https://whoami.gregrob.net/health
+    #   PASS: curl -X POST -d "200" https://whoami.gregrob.net/health
     - Whoami:
-        icon: mdi-account-question
+        icon: traefik-proxy.png # mdi-account-question also works
         href: &whoami_url https://whoami.gregrob.net/
         description: Routing, TLS & header diagnostic
-        siteMonitor: *whoami_url
+        siteMonitor: &whoami_health_url https://whoami.gregrob.net/health
         statusStyle: "dot"
 
 - Portal:
