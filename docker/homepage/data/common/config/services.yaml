@@ -139,6 +139,21 @@
         siteMonitor: *nut_url
         statusStyle: "dot"
 
+- Edge:
+    - Traefik:
+        icon: traefik.png
+        href: &traefik_proxy_url https://traefik.gregrob.net/
+        description: Reverse proxy and ingress dashboard
+        siteMonitor: &traefik_ping_url https://traefik.gregrob.net/ping
+        statusStyle: "dot"
+
+    - Whoami:
+        icon: mdi-account-question
+        href: &whoami_url https://whoami.gregrob.net/
+        description: Routing, TLS & header diagnostic
+        siteMonitor: *whoami_url
+        statusStyle: "dot"
+
 - Portal:
     - Homepage:
         icon: homepage.png

@@ -26,18 +26,20 @@ layout:
     icon: mdi-pulse
   Compute & Storage:    
     icon: mdi-developer-board
+  Edge:
+    icon: mdi-shield-check
+  
   Portal:
     icon: mdi-view-dashboard
- 
   Media Management:
     icon: mdi-movie-open-cog
   Media & Video:
     icon: mdi-filmstrip
   Downloads:
     icon: mdi-download
+
   Home Automation:
     icon: mdi-home
-  
   AI:
     icon: mdi-robot
   3D Printing:
