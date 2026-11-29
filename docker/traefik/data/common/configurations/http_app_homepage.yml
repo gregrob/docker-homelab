@@ -1,0 +1,26 @@
+# =============================================================================
+# Homepage - homepage.gregrob.net
+#
+# Internal access only: listed on https-local only, behind the internal-app chain
+# (LAN source-IP allowlist + security headers). Not exposed via https-public.
+#
+# TODO(authentik): the old route sat behind Authentik forward-auth. When Authentik
+# is wired in, change "internal-app" to "internal-sso".
+# =============================================================================
+http:
+  routers:
+    homepage:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`homepage.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: homepage
+
+  services:
+    homepage:
+      loadBalancer:
+        servers:
+          - url: "http://homepage.cntr.gregrob.net:80" # alias form
+        passHostHeader: true
