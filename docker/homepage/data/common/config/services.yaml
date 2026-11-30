@@ -146,6 +146,9 @@
         description: Reverse proxy and ingress dashboard
         siteMonitor: &traefik_ping_url https://traefik.gregrob.net/ping
         statusStyle: "dot"
+        widget:
+            type: traefik
+            url: *traefik_proxy_url
 
     # The health check of whoami can be toggled with:
     #   FAIL: curl -X POST -d "503" https://whoami.gregrob.net/health
