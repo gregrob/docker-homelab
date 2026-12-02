@@ -15,10 +15,12 @@ services:
       - wireguard-net
 
     ports:
-      # Shifted WireGuard port from default 51820/udp to 51830/udp
-      # Note: Ensure wg-easy's internal listening port is also set to 51830 in UI/config
+      # Shifted WireGuard port from the default 51820/udp to 51830/udp, because the
+      # UDM Pro's built-in WireGuard server already uses 51820.
+      # Note: wg-easy's internal listening port must also be 51830 (setup page / UI),
+      # and the UniFi port forward uses 51830 as well, so there is no port mapping.
       - "51830:51830/udp"   # WireGuard VPN tunnel
-      - "51821:51821/tcp"   # Admin Web UI (restricted to Traefik / ingress-002)
+      - "51821:51821/tcp"   # Admin Web UI (used by Traefik on ingress-002)
 
     # Debian's kernel already includes WireGuard natively, so SYS_MODULE and the
     # /lib/modules mount below act only as a fallback if the module isn't loaded yet.
