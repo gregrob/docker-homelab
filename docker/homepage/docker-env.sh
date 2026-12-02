@@ -20,6 +20,8 @@ load_container_env() {
     export_secret ENV_HOMEPAGE_VAR_FRIGATE_HOMEPAGE_USER_PASSWORD "apps/homepage/homepage-frigate-homepage-user-password.secret.age"
     export_secret ENV_HOMEPAGE_VAR_TECHNITIUM_DNS_SERVER_KEY "apps/homepage/homepage-technitium-dns-server-key.secret.age"
     export_secret ENV_HOMEPAGE_VAR_DOCKHAND_KEY "apps/homepage/homepage-dockhand-key.secret.age"
+    export_secret ENV_HOMEPAGE_VAR_WG_ADMIN_USER "apps/wg-easy/wg-easy-admin-user.secret.age"
+    export_secret ENV_HOMEPAGE_VAR_WG_ADMIN_PASSWORD "apps/wg-easy/wg-easy-admin-password.secret.age"
 
     #export_var ENV_HOMEPAGE_VERSION "v1.1.2"
     #export_var ENV_HOMEPAGE_VERSION "v2.1.2"

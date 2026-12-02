@@ -160,6 +160,20 @@
         siteMonitor: &whoami_health_url https://whoami.gregrob.net/health
         statusStyle: "dot"
 
+    - WireGuard Easy:
+        icon: wireguard.png
+        href: &wireguard_easy_url https://wireguard.gregrob.net/
+        description: WireGuard VPN admin
+        siteMonitor: &wireguard_easy_direct_url http://wireguard.cntr.gregrob.net:51821/
+        statusStyle: "dot"
+        widget:
+            type: wgeasy
+            url: *wireguard_easy_direct_url
+            version: 2 # optional, default is 1
+            username: "{{HOMEPAGE_VAR_WG_ADMIN_USER}}"
+            password: "{{HOMEPAGE_VAR_WG_ADMIN_PASSWORD}}"
+            #threshold: 2 # optional
+
 - Portal:
     - Homepage:
         icon: homepage.png
