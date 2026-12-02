@@ -1,0 +1,50 @@
+---
+services:
+
+  # ---------------------------------------------
+  # Setup wg-easy
+  #
+  # https://github.com/wg-easy/wg-easy
+  # ---------------------------------------------
+  wg-easy:
+    image:          ghcr.io/wg-easy/wg-easy:${ENV_WGEASY_VERSION:?wireguard easy version required}
+    container_name: wg-easy
+    restart:        unless-stopped
+
+    networks:
+      - wireguard-net
+
+    ports:
+      #- "51822:51822/udp"   # WireGuard Default port
+      - "51830:51830/udp"   # WireGuard
+      - "51821:51821/tcp"   # Admin UI (firewall: ingress-002 only)
+
+    # Debian's kernel has WireGuard built in, so SYS_MODULE and the
+    # /lib/modules mount from the stock file are not needed.
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE ## TODO CHECK
+
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.src_valid_mark=1
+
+    volumes:
+      - ./data/host/wireguard/etc:/etc/wireguard
+      - /lib/modules:/lib/modules:ro
+
+    environment:
+      - INSECURE=true                              # Access over http is allowed
+      - DISABLE_IPV6=true                          # IPv6 support should be disabled
+      - TRUSTED_PROXIES=10.24.17.32/32             # Proxy IP addresses or CIDRs allowed to forward request metadata ## TODO CHECK
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  wireguard-net:
+    name: wireguard-net
+    driver: bridge

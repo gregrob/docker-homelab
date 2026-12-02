@@ -135,6 +135,10 @@ docker/traefik/data/host/*
 docker/uptime-kuma/data/host/*
 !docker/uptime-kuma/data/host/.gitkeep
 
+# wg-easy host specific
+docker/wg-easy/data/host/wireguard/etc/*
+!docker/wg-easy/data/host/wireguard/etc/.gitkeep
+
 # wiki host specific
 docker/wiki/data/host/postgres/*
 docker/wiki/data/host/wiki/content/*
