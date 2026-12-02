@@ -1,0 +1,26 @@
+# =============================================================================
+# wg-easy admin UI - wireguard.gregrob.net
+#
+# Internal access only: listed on https-local only, behind the internal-app chain
+# (LAN source-IP allowlist + security headers). Not exposed via https-public.
+#
+# TODO(authentik): the old route sat behind Authentik forward-auth. When Authentik
+# is wired in, change "internal-app" to "internal-sso".
+# =============================================================================
+http:
+  routers:
+    wireguard:
+      entryPoints:
+        - https-local
+      rule: "Host(`wireguard.gregrob.net`)"
+      middlewares:
+        - internal-app
+      tls: {}
+      service: wireguard
+
+  services:
+    wireguard:
+      loadBalancer:
+        servers:
+          - url: "http://wireguard.cntr.gregrob.net:51821"
+          
