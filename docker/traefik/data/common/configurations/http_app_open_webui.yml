@@ -1,19 +1,19 @@
 # =============================================================================
-# Spoolman - open-webui.gregrob.net
+# open-webui - open-webui.gregrob.net
 # =============================================================================
 http:
   routers:
-    spoolman:
+    open-webui:
       entryPoints:
         - "https-local"                        # internal only - do NOT add https-public
       rule: "Host(`open-webui.gregrob.net`)"
       middlewares:
         - internal-app                         # internal-sso later (Authentik)
       tls: {}                                  # wildcard certificate, from http_certificates.yml
-      service: spoolman
+      service: open-webui
 
   services:
-    spoolman:
+    open-webui:
       loadBalancer:
         servers:
           - url: "http://open-webui.cntr.gregrob.net:3000" # alias form
