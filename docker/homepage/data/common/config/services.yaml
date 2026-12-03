@@ -239,9 +239,9 @@
 - AI:
     - Open WebUI:
         icon: open-webui.png
-        href: &open_webui_url http://ollama.apps.gregrob.net:3000/
+        href: &open_webui_url https://open-webui.gregrob.net/
         description: Chat interface for local Ollama models
-        siteMonitor: *open_webui_url
+        siteMonitor: &open_webui_direct_url http://open-webui.cntr.gregrob.net:3000/
         statusStyle: "dot"
 
 - Media Management:
@@ -344,13 +344,14 @@
 - In Development:
     - Infisical:
         icon: infisical.png
-        href: &infisical_url http://development-003.apps.gregrob.net:90/
+        href: &infisical_direct_url http://development-003.host.gregrob.net:90/
         description: Secrets management (test instance)
-        siteMonitor: *infisical_url
+        siteMonitor: *infisical_direct_url
         statusStyle: "dot"
+
     - Finns Page:
         icon: /icons/roblox-icon.png
-        href: &finns_page_url http://development-003.apps.gregrob.net:80/
+        href: &finns_page_direct_url http://development-003.host.gregrob.net:80/
         description: Party games and tricks the whole family can enjoy
-        siteMonitor: *finns_page_url
+        siteMonitor: *finns_page_direct_url
         statusStyle: "dot"
