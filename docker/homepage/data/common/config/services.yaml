@@ -59,9 +59,9 @@
 
     - Semaphore UI:
         icon: semaphore.png
-        href: &semaphore_url http://ansible.mgmt.gregrob.net:3000/
+        href: &semaphore_url https://semaphoreui.gregrob.net/
         description: Web UI for Ansible playbooks and task automation
-        siteMonitor: *semaphore_url
+        siteMonitor: &semaphore_direct_url http://semaphoreui.cntr.gregrob.net:3000/
         statusStyle: "dot"
 
 - Compute & Storage:    
