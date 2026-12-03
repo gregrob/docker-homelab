@@ -1,0 +1,20 @@
+# =============================================================================
+# uptime-kuma - uptime-kuma.gregrob.net
+# =============================================================================
+http:
+  routers:
+    uptime-kuma:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`uptime-kuma.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: uptime-kuma
+
+  services:
+    uptime-kuma:
+      loadBalancer:
+        servers:
+          - url: "http://uptime-kuma.cntr.gregrob.net:3001/" # alias form
+        passHostHeader: true

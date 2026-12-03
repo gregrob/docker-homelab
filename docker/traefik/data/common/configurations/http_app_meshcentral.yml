@@ -1,0 +1,21 @@
+# =============================================================================
+# meshcentral - meshcentral.gregrob.net
+# =============================================================================
+http:
+  routers:
+    meshcentral:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`meshcentral.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: meshcentral
+
+  services:
+    meshcentral:
+      loadBalancer:
+        serversTransport: insecure-backend     # backend HTTPS uses a self-signed cert with a different name; skip verify (this service only) 
+        servers:
+          - url: "https://meshcentral.cntr.gregrob.net:443/" # alias form
+        passHostHeader: true
