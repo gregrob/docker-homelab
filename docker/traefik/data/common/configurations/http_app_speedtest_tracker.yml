@@ -1,0 +1,20 @@
+# =============================================================================
+# speedtest-tracker - speedtest-tracker.gregrob.net
+# =============================================================================
+http:
+  routers:
+    speedtest-tracker:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`speedtest-tracker.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: speedtest-tracker
+
+  services:
+    speedtest-tracker:
+      loadBalancer:
+        servers:
+          - url: "http://speedtest-tracker.cntr.gregrob.net:8080/" # alias form
+        passHostHeader: true
