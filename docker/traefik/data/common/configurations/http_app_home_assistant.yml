@@ -18,10 +18,11 @@ http:
     homeassistant:
       entryPoints:
         - "https-local"
-        - "https-public"                       # HA is reachable externally (via Cloudflare), as on the old box
+        #- "https-public"                       # HA is reachable externally (via Cloudflare), as on the old box
       rule: "Host(`ha.gregrob.net`)"
       middlewares:
-        - public-app                           # no IP allowlist: public traffic arrives from Cloudflare IPs
+        #- public-app                           # no IP allowlist: public traffic arrives from Cloudflare IPs
+        - internal-app
       tls: {}
       service: homeassistant
 
