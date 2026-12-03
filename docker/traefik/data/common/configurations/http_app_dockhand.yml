@@ -1,0 +1,20 @@
+# =============================================================================
+# dockhand - dockhand.gregrob.net
+# =============================================================================
+http:
+  routers:
+    dockhand:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`dockhand.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: dockhand
+
+  services:
+    dockhand:
+      loadBalancer:
+        servers:
+          - url: "http://dockhand.cntr.gregrob.net:3000/" # alias form
+        passHostHeader: true
