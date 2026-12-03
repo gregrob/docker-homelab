@@ -1,0 +1,20 @@
+# =============================================================================
+# Spoolman - bambuddy.gregrob.net
+# =============================================================================
+http:
+  routers:
+    bambuddy:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`bambuddy.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: bambuddy
+
+  services:
+    bambuddy:
+      loadBalancer:
+        servers:
+          - url: "http://bambuddy.cntr.gregrob.net:8000" # alias form
+        passHostHeader: true

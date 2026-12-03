@@ -1,0 +1,20 @@
+# =============================================================================
+# Spoolman - spoolman.gregrob.net
+# =============================================================================
+http:
+  routers:
+    spoolman:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`spoolman.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: spoolman
+
+  services:
+    spoolman:
+      loadBalancer:
+        servers:
+          - url: "http://spoolman.cntr.gregrob.net:7912" # alias form
+        passHostHeader: true
