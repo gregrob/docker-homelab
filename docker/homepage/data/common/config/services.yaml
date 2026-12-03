@@ -344,13 +344,14 @@
 - In Development:
     - Infisical:
         icon: infisical.png
-        href: &infisical_url http://development-003.apps.gregrob.net:90/
+        href: &infisical_direct_url http://development-003.host.gregrob.net:90/
         description: Secrets management (test instance)
-        siteMonitor: *infisical_url
+        siteMonitor: *infisical_direct_url
         statusStyle: "dot"
+
     - Finns Page:
         icon: /icons/roblox-icon.png
-        href: &finns_page_url http://development-003.apps.gregrob.net:80/
+        href: &finns_page_direct_url http://development-003.host.gregrob.net:80/
         description: Party games and tricks the whole family can enjoy
-        siteMonitor: *finns_page_url
+        siteMonitor: *finns_page_direct_url
         statusStyle: "dot"
