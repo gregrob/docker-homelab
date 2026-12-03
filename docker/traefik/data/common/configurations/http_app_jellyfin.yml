@@ -1,9 +1,6 @@
 # =============================================================================
 # Jellyfin - jellyfin.gregrob.net
 #
-# Internal access only: https-local, internal-app chain (LAN source-IP allowlist
-# + security headers). Not exposed via https-public.
-#
 # Websockets (SyncPlay, remote control) work as-is; Traefik does not buffer streams.
 # =============================================================================
 http:
