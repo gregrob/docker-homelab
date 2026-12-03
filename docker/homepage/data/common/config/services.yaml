@@ -224,16 +224,16 @@
 - 3D Printing:
     - Bambuddy:
         icon: /icons/bambuddy.png
-        href: &bambuddy_url http://3dprinter.apps.gregrob.net:8000/
+        href: &bambuddy_url https://bambuddy.gregrob.net/
         description: Bambu Lab printer monitoring
-        siteMonitor: *bambuddy_url
+        siteMonitor: &bambuddy_direct_url http://bambuddy.cntr.gregrob.net:8000/
         statusStyle: "dot"
 
     - Spoolman:
         icon: spoolman.png
-        href: &spoolman_url http://3dprinter.apps.gregrob.net:7912/
+        href: &spoolman_url https://spoolman.gregrob.net/
         description: Filament spool tracking
-        siteMonitor: *spoolman_url
+        siteMonitor: &spoolman_direct_url http://spoolman.cntr.gregrob.net:7912/
         statusStyle: "dot"
 
 - AI:
