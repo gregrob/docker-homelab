@@ -8,7 +8,7 @@ http:
         - "https-local"                        # internal only - do NOT add https-public
       rule: "Host(`spoolman.gregrob.net`)"
       middlewares:
-        - internal-app                         # internal-sso later (Authentik)
+        - internal-app-frameable               # custom chain to allow bambuddy to use this app in a frame
       tls: {}                                  # wildcard certificate, from http_certificates.yml
       service: spoolman
 

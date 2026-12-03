@@ -3,12 +3,15 @@
 #
 # Route files should normally only reference ONE of the chains below:
 #
-#   internal-app   LAN only (source IP allowlist) + security headers   <- default
-#   public-app     security headers only (for https-public routes; the source IP
-#                  is a Cloudflare IP there, so an allowlist can't work - the
-#                  app's own login, or Authentik later, is the protection)
-#   internal-sso   internal-app + Authentik forward-auth   (PLACEHOLDER, unused)
-#   public-sso     public-app   + Authentik forward-auth   (PLACEHOLDER, unused)
+#   internal-app            LAN only (source IP allowlist) + security headers   <- default
+#   internal-app-frameable  internal-app WITHOUT X-Frame-Options, for apps that
+#                           must be embedded or run in embedding clients
+#                           (Jellyfin on the LG TV, Spoolman framed by Bambuddy)
+#   public-app              security headers only (for https-public routes; the source IP
+#                           is a Cloudflare IP there, so an allowlist can't work - the
+#                           app's own login, or Authentik later, is the protection)
+#   internal-sso            internal-app + Authentik forward-auth   (PLACEHOLDER, unused)
+#   public-sso              public-app   + Authentik forward-auth   (PLACEHOLDER, unused)
 # =============================================================================
 
 http:
@@ -27,8 +30,8 @@ http:
           - "192.168.0.0/16"
 
     # Shared security baseline: HSTS, MIME-sniffing protection, and referrer
-    # policy. Kept separate from framing so Jellyfin can use this directly
-    # without inheriting X-Frame-Options.
+    # policy. Kept separate from framing so apps that must be embedded can use
+    # it directly without inheriting X-Frame-Options.
     base-security-headers:
       headers:
         contentTypeNosniff: true
@@ -38,7 +41,8 @@ http:
         referrerPolicy: "strict-origin-when-cross-origin"
 
     # Framing protection only: blocks embedding in iframes outside same origin.
-    # Omitted for Jellyfin so LG TV and other embedding clients can render UI.
+    # Left out of internal-app-frameable, because some apps must be framed or run
+    # in embedding clients (the LG TV Jellyfin app, Spoolman inside Bambuddy).
     frame-sameorigin:
       headers:
         customFrameOptionsValue: SAMEORIGIN
@@ -85,7 +89,11 @@ http:
           - internal-only
           - default-headers
 
-    jellyfin-chain:
+    # internal-app minus framing protection (no X-Frame-Options). Use for apps
+    # that must be embedded or run in embedding clients:
+    #   - jellyfin   (LG TV app)
+    #   - spoolman   (framed by Bambuddy)
+    internal-app-frameable:
       chain:
         middlewares:
           - internal-only

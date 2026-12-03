@@ -10,7 +10,7 @@ http:
         - "https-local"                        # internal only
       rule: "Host(`jellyfin.gregrob.net`)"
       middlewares:
-        - jellyfin-chain                       # custom chain to prevent black screen on LG TV
+        - internal-app-frameable               # custom chain to prevent black screen on LG TV (because it uses frames)
       tls: {}                                  # wildcard certificate, from http_certificates.yml
       service: jellyfin
 
