@@ -1,0 +1,20 @@
+# =============================================================================
+# Home Assistant Test - ha-test.gregrob.net
+# =============================================================================
+http:
+  routers:
+    ha-test:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`ha-test.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: ha-test
+
+  services:
+    ha-test:
+      loadBalancer:
+        servers:
+          - url: "http://ha-test.cntr.gregrob.net:8123" # alias form
+        passHostHeader: true
