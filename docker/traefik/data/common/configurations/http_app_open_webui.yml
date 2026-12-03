@@ -1,0 +1,20 @@
+# =============================================================================
+# Spoolman - open-webui.gregrob.net
+# =============================================================================
+http:
+  routers:
+    spoolman:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`open-webui.gregrob.net`)"
+      middlewares:
+        - internal-app-frameable               # custom chain to allow bambuddy to use this app in a frame
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: spoolman
+
+  services:
+    spoolman:
+      loadBalancer:
+        servers:
+          - url: "http://open-webui.cntr.gregrob.net:3000" # alias form
+        passHostHeader: true
