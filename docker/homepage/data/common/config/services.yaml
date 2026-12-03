@@ -103,13 +103,13 @@
 - Monitoring:
     - Uptime Kuma:
         icon: uptime-kuma.png
-        href: &uptime_kuma_url http://monitoring.mgmt.gregrob.net:3001/
+        href: &uptime_kuma_url https://uptime-kuma.gregrob.net/
         description: Host and service availability checks
-        siteMonitor: *uptime_kuma_url
+        siteMonitor: &uptime_kuma_direct_url http://uptime-kuma.cntr.gregrob.net:3001/
         statusStyle: "dot"
         widget:
             type: uptimekuma
-            url: *uptime_kuma_url
+            url: *uptime_kuma_direct_url
             slug: all-servers
 
     - Speedtest Tracker:
@@ -127,9 +127,9 @@
 
     - Mesh Central:
         icon: meshcentral.png
-        href: &meshcentral_url https://monitoring.mgmt.gregrob.net:443/
+        href: &meshcentral_url https://meshcentral.gregrob.net/
         description: AMT/vPro out-of-band management
-        siteMonitor: *meshcentral_url
+        siteMonitor: &meshcentral_direct_url https://meshcentral.cntr.gregrob.net:443/
         statusStyle: "dot"
 
     - NUT:
