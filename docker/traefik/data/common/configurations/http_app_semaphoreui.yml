@@ -1,0 +1,20 @@
+# =============================================================================
+# semaphoreui - semaphoreui.gregrob.net
+# =============================================================================
+http:
+  routers:
+    semaphoreui:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`semaphoreui.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: semaphoreui
+
+  services:
+    semaphoreui:
+      loadBalancer:
+        servers:
+          - url: "http://semaphoreui.cntr.gregrob.net:3000/" # alias form
+        passHostHeader: true
