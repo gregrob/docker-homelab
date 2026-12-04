@@ -54,7 +54,7 @@
         widget:           
             type: dockhand
             url: *dockhand_direct_url
-            #environment: dns-001.dns.gregrob.net # optional: name or id; aggregates all when omitted
+            #environment: xxxxxx.gregrob.net # optional: name or id; aggregates all when omitted
             key: "{{HOMEPAGE_VAR_DOCKHAND_KEY}}"
 
     - Semaphore UI:
