@@ -1,0 +1,26 @@
+# =============================================================================
+# technitium - technitium-001..003.gregrob.net
+# Templated: add an instance by adding its number to the list
+# =============================================================================
+{{ $nodes := list "001" "002" "003" }}
+http:
+  routers:
+{{- range $nodes }}
+    technitium-{{ . }}:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`technitium-{{ . }}.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: technitium-{{ . }}
+{{- end }}
+
+  services:
+{{- range $nodes }}
+    technitium-{{ . }}:
+      loadBalancer:
+        servers:
+          - url: "http://technitium-{{ . }}.cntr.gregrob.net:5380/" # alias form
+        passHostHeader: true
+{{- end }}
