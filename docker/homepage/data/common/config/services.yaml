@@ -20,29 +20,29 @@
 - Infrastructure:
     - DNS Primary:
         icon: technitium.png
-        href: &technitium_001_url http://dns-001.dns.gregrob.net:5380/
+        href: &technitium_001_url https://technitium-001.gregrob.net/
         description: Priority 150 - load-balanced (IPVS)
-        siteMonitor: *technitium_001_url
+        siteMonitor: &technitium_001_direct_url http://technitium-001.cntr.gregrob.net:5380/
         statusStyle: "dot"
         widget:
             type: technitium
-            url: http://vip.dns.gregrob.net:5380/ # address the vip here so widget works accross all servers
+            url: http://dns.host.gregrob.net:5380/ # address the vip here so widget works accross all servers
             key: "{{HOMEPAGE_VAR_TECHNITIUM_DNS_SERVER_KEY}}"
             node: cluster
             #range: LastDay # optional, defaults to LastHour
 
     - DNS Secondary:
         icon: technitium.png    
-        href: &technitium_002_url http://dns-002.dns.gregrob.net:5380/
+        href: &technitium_002_url https://technitium-002.gregrob.net/
         description: Priority 100 - load-balanced (IPVS)
-        siteMonitor: *technitium_002_url
+        siteMonitor: &technitium_002_direct_url http://technitium-002.cntr.gregrob.net:5380/
         statusStyle: "dot"
 
     - DNS Failsafe:
         icon: technitium.png    
-        href: &technitium_003_url http://failsafe.dns.gregrob.net:5380/
+        href: &technitium_003_url https://technitium-003.gregrob.net/
         description: Priority 50 - standby only, not in the load-balancer pool
-        siteMonitor: *technitium_003_url
+        siteMonitor: &technitium_003_direct_url http://technitium-003.cntr.gregrob.net:5380/
         statusStyle: "dot"
 
     - Dockhand:
