@@ -1,0 +1,27 @@
+# =============================================================================
+# qBittorrent - qbittorrent[-name].gregrob.net
+# Templated: add an instance by adding "name" "port" to the dict below.
+# Each instance needs DNS: <name>.cntr.gregrob.net, the host/domain allowed in
+# qBittorrent (see below), and a firewall rule from ingress-002 on its port.
+# =============================================================================
+{{ $instances := dict "qbittorrent" "8080" "qbittorrent-prv" "8081" }}
+http:
+  routers:
+{{- range $name, $port := $instances }}
+    {{ $name }}:
+      entryPoints:
+        - "https-local"                        # internal only
+      rule: "Host(`{{ $name }}.gregrob.net`)"
+      middlewares:
+        - internal-app
+      tls: {}
+      service: {{ $name }}
+{{- end }}
+
+  services:
+{{- range $name, $port := $instances }}
+    {{ $name }}:
+      loadBalancer:
+        servers:
+          - url: "http://{{ $name }}.cntr.gregrob.net:{{ $port }}"
+{{- end }}

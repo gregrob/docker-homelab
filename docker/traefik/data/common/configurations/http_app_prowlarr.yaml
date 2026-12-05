@@ -1,0 +1,20 @@
+# =============================================================================
+# prowlarr - prowlarr.gregrob.net
+# =============================================================================
+http:
+  routers:
+    prowlarr:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`prowlarr.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: prowlarr
+
+  services:
+    prowlarr:
+      loadBalancer:
+        servers:
+          - url: "http://prowlarr.cntr.gregrob.net:9696/" # alias form
+        passHostHeader: true
