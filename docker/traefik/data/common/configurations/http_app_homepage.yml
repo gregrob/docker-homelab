@@ -1,20 +1,27 @@
 # =============================================================================
-# Homepage - homepage.gregrob.net
+# Homepage - homepage.gregrob.net and homepage-prv.gregrob.net
+# Templated: add an instance by adding "name" "port" to the dict below.
+# Each instance needs DNS: <name>.cntr.gregrob.net (CNAME chain to the host) and
+# HOMEPAGE_ALLOWED_HOSTS=<name>.gregrob.net on that container.
 # =============================================================================
+{{ $instances := dict "homepage" "80" "homepage-prv" "90" }}
 http:
   routers:
-    homepage:
+{{- range $name, $port := $instances }}
+    {{ $name }}:
       entryPoints:
         - "https-local"                        # internal only - do NOT add https-public
-      rule: "Host(`homepage.gregrob.net`)"
+      rule: "Host(`{{ $name }}.gregrob.net`)"
       middlewares:
         - internal-app                         # internal-sso later (Authentik)
       tls: {}                                  # wildcard certificate, from http_certificates.yml
-      service: homepage
+      service: {{ $name }}
+{{- end }}
 
   services:
-    homepage:
+{{- range $name, $port := $instances }}
+    {{ $name }}:
       loadBalancer:
         servers:
-          - url: "http://homepage.cntr.gregrob.net:80" # alias form
-        passHostHeader: true
+          - url: "http://{{ $name }}.cntr.gregrob.net:{{ $port }}"   # alias form
+{{- end }}
