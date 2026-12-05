@@ -132,11 +132,11 @@
         siteMonitor: &meshcentral_direct_url https://meshcentral.cntr.gregrob.net:443/
         statusStyle: "dot"
 
-    - NUT:
+    - NUT upsstats:
         icon: nut.png
-        href: &nut_url http://nut-002.mgmt.gregrob.net/cgi-bin/nut/upsstats.cgi
+        href: &nut_url https://upsstats-cluster.gregrob.net/
         description: UPS status and shutdown monitoring
-        siteMonitor: *nut_url
+        siteMonitor: &nut_direct_url http://upsstats-cluster.cntr.gregrob.net/cgi-bin/nut/upsstats.cgi
         statusStyle: "dot"
 
 - Edge:
