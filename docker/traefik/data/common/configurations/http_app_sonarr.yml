@@ -1,0 +1,21 @@
+# =============================================================================
+# sonarr - sonarr.gregrob.net
+# =============================================================================
+http:
+  routers:
+    sonarr:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`sonarr.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: sonarr
+
+  services:
+    sonarr:
+      loadBalancer:
+        servers:
+          - url: "http://sonarr.cntr.gregrob.net:8989/" # alias form
+        passHostHeader: true
+     

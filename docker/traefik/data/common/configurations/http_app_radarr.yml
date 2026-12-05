@@ -1,0 +1,20 @@
+# =============================================================================
+# radarr - radarr.gregrob.net
+# =============================================================================
+http:
+  routers:
+    radarr:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`radarr.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: radarr
+
+  services:
+    radarr:
+      loadBalancer:
+        servers:
+          - url: "http://radarr.cntr.gregrob.net:7878/" # alias form
+        passHostHeader: true
