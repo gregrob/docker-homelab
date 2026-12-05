@@ -247,56 +247,56 @@
 - Media Management:
     - Seerr:
         icon: seerr.png
-        href: &seerr_url http://download.apps.gregrob.net:5055/
+        href: &seerr_url https://seerr.gregrob.net/
         description: TV and movies request management
-        siteMonitor: *seerr_url
+        siteMonitor: &seerr_direct_url http://seerr.cntr.gregrob.net:5055/
         statusStyle: "dot"
         widget:
             type: seerr
-            url: *seerr_url
+            url: *seerr_direct_url
             key: "{{HOMEPAGE_VAR_SEERR_KEY}}"
             enableQueue: false
 
     - Aurral:
         icon: aurral.png
-        href: &aurral_url http://download.apps.gregrob.net:3001/
+        href: &aurral_url https://aurral.gregrob.net/
         description: Music discovery and download automation
-        siteMonitor: *aurral_url
+        siteMonitor: &aurral_direct_url http://aurral.cntr.gregrob.net:3001/
         statusStyle: "dot"
 
     - Sonarr:
         icon: sonarr.png
-        href: &sonarr_url http://download.apps.gregrob.net:8989/
+        href: &sonarr_url https://sonarr.gregrob.net/
         description: TV series tracking and management
-        siteMonitor: *sonarr_url
+        siteMonitor: &sonarr_direct_url http://sonarr.cntr.gregrob.net:8989/
         statusStyle: "dot"
         widget:
             type: sonarr
-            url: *sonarr_url
+            url: *sonarr_direct_url
             key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
             enableQueue: false
 
     - Radarr:
         icon: radarr.png
-        href: &radarr_url http://download.apps.gregrob.net:7878/
+        href: &radarr_url https://radarr.gregrob.net/
         description: Movie tracking and management
-        siteMonitor: *radarr_url
+        siteMonitor: &radarr_direct_url http://radarr.cntr.gregrob.net:7878/
         statusStyle: "dot"
         widget:
             type: radarr
-            url: *radarr_url
+            url: *radarr_direct_url
             key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
             enableQueue: false
 
     - Lidarr:
         icon: lidarr.png
-        href: &lidarr_url http://download.apps.gregrob.net:8686/
+        href: &lidarr_url https://lidarr.gregrob.net/
         description: Music tracking and management
-        siteMonitor: *lidarr_url
+        siteMonitor: &lidarr_direct_url http://lidarr.cntr.gregrob.net:8686/
         statusStyle: "dot"
         widget:
             type: lidarr
-            url: *lidarr_url
+            url: *lidarr_direct_url
             key: "{{HOMEPAGE_VAR_LIDARR_KEY}}"
             enableQueue: false
 
