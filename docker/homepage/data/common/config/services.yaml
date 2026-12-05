@@ -175,18 +175,18 @@
             #threshold: 2 # optional
 
 - Portal:
-    - Homepage:
-        icon: homepage.png
-        href: &homepage_prv_url http://portal.apps.gregrob.net:90/
-        description: Private dashboard
-        siteMonitor: *homepage_prv_url
-        statusStyle: "dot"
-
     - Wiki.js:
         icon: wikijs.png
         href: &wikijs_url http://portal.apps.gregrob.net:81/
         description: Personal knowledge base and documentation
         siteMonitor: *wikijs_url
+        statusStyle: "dot"
+
+    - Homepage:
+        icon: homepage.png
+        href: &homepage_prv_url https://homepage-prv.gregrob.net/
+        description: Private dashboard
+        siteMonitor: &homepage_prv_direct_url http://homepage-prv.cntr.gregrob.net:90/
         statusStyle: "dot"
 
 - Downloads:
