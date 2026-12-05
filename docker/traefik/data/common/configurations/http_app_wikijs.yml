@@ -1,0 +1,23 @@
+# =============================================================================
+# Wiki.js - wiki.gregrob.net
+#
+# In Wiki.js: Administration > General > Site URL must be https://wiki.gregrob.net
+# (links, asset URLs and login redirects are built from it; an SSO provider's
+# callback URL follows it too).
+# =============================================================================
+http:
+  routers:
+    wikijs:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`wiki.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: wikijs
+
+  services:
+    wikijs:
+      loadBalancer:
+        servers:
+          - url: "http://wiki.cntr.gregrob.net:81"   # alias form
