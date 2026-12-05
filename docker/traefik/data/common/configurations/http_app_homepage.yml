@@ -1,9 +1,8 @@
 # =============================================================================
 # Homepage - homepage.gregrob.net and homepage-prv.gregrob.net
 # Templated: add an instance by adding "name" "port" to the dict below.
-# Each instance needs DNS: <name>.cntr.gregrob.net (CNAME chain to the host),
-# HOMEPAGE_ALLOWED_HOSTS=<name>.gregrob.net on that container, and a firewall
-# rule from ingress-002 to the host on its port.
+# Each instance needs DNS: <name>.cntr.gregrob.net (CNAME chain to the host) and
+# HOMEPAGE_ALLOWED_HOSTS=<name>.gregrob.net on that container.
 # =============================================================================
 {{ $instances := dict "homepage" "80" "homepage-prv" "90" }}
 http:
