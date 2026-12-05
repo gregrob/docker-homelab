@@ -1,0 +1,39 @@
+
+# =============================================================================
+# upsstats - upsstats-[name].gregrob.net   (NUT web interface)
+# Templated: add an instance by adding its name to the list below.
+# Each name needs DNS: upsstats-<name>.cntr.gregrob.net (CNAME chain to the host)
+# and is served as https://upsstats-<name>.gregrob.net
+# =============================================================================
+{{ $nodes := list "cluster" }}
+http:
+  middlewares:
+    # Traefik ignores any path in a backend url, and the NUT pages use relative
+    # links, so the browser has to actually be under /cgi-bin/nut/.
+    # Send the bare site root there. Shared by every instance.
+    upsstats-root-redirect:
+      redirectRegex:
+        regex: "^https://([^/]+)/?$"
+        replacement: "https://${1}/cgi-bin/nut/upsstats.cgi"
+
+  routers:
+{{- range $nodes }}
+    upsstats-{{ . }}:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`upsstats-{{ . }}.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+        - upsstats-root-redirect
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: upsstats-{{ . }}
+{{- end }}
+
+  services:
+{{- range $nodes }}
+    upsstats-{{ . }}:
+      loadBalancer:
+        servers:
+          - url: "http://upsstats-{{ . }}.cntr.gregrob.net"   # alias form, no path (ignored)
+        passHostHeader: true
+{{- end }}
