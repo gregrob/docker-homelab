@@ -193,13 +193,13 @@
     - qBittorrent:
         icon: qbittorrent.png
         # Don't add training / to href otherwise qbitorrent widget does not work
-        href: &qbittorrent_pub_url http://download.apps.gregrob.net:8080
+        href: &qbittorrent_pub_url https://qbittorrent.gregrob.net/
         description: Torrent client
-        siteMonitor: *qbittorrent_pub_url
+        siteMonitor: &qbittorrent_pub_direct_url http://qbittorrent.cntr.gregrob.net:8080
         statusStyle: "dot"
         widgets:
           - type: gluetun
-            url: http://download.apps.gregrob.net:8000
+            url: http://gluetun.cntr.gregrob.net:8000
             key: "{{HOMEPAGE_VAR_GLUETUN_CONTROL_SERVER_API_KEY}}"
             version: 2
           #- type: qbittorrent
@@ -211,13 +211,13 @@
 
     - Prowlarr:
         icon: prowlarr.png
-        href: &prowlarr_url http://download.apps.gregrob.net:9696/
+        href: &prowlarr_url https://prowlarr.gregrob.net/
         description: Indexer manager for the *arr stack
-        siteMonitor: *prowlarr_url
+        siteMonitor: &prowlarr_direct_url http://prowlarr.cntr.gregrob.net:9696/
         statusStyle: "dot"
         widget:
             type: prowlarr
-            url: *prowlarr_url
+            url: *prowlarr_direct_url
             key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
             enableQueue: false
 
