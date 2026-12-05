@@ -1,0 +1,20 @@
+# =============================================================================
+# seerr - seerr.gregrob.net
+# =============================================================================
+http:
+  routers:
+    seerr:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`seerr.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: seerr
+
+  services:
+    seerr:
+      loadBalancer:
+        servers:
+          - url: "http://seerr.cntr.gregrob.net:5055/" # alias form
+        passHostHeader: true

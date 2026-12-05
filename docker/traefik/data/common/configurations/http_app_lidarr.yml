@@ -1,0 +1,20 @@
+# =============================================================================
+# lidarr - lidarr.gregrob.net
+# =============================================================================
+http:
+  routers:
+    lidarr:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`lidarr.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: lidarr
+
+  services:
+    lidarr:
+      loadBalancer:
+        servers:
+          - url: "http://lidarr.cntr.gregrob.net:8686/" # alias form
+        passHostHeader: true

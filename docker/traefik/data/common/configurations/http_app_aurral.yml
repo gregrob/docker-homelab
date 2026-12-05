@@ -1,0 +1,20 @@
+# =============================================================================
+# aurral - aurral.gregrob.net
+# =============================================================================
+http:
+  routers:
+    aurral:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`aurral.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: aurral
+
+  services:
+    aurral:
+      loadBalancer:
+        servers:
+          - url: "http://aurral.cntr.gregrob.net:3001/" # alias form
+        passHostHeader: true
