@@ -1,0 +1,25 @@
+# =============================================================================
+# Private Services - service-prv-xxx.gregrob.net
+# Templated: add an instance by adding "name" "port" to the dict below.
+# =============================================================================
+{{ $instances := dict "service-prv-001" "3000" "service-prv-002" "4000" "service-prv-003" "5000" }}
+http:
+  routers:
+{{- range $name, $port := $instances }}
+    {{ $name }}:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`{{ $name }}.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: {{ $name }}
+{{- end }}
+
+  services:
+{{- range $name, $port := $instances }}
+    {{ $name }}:
+      loadBalancer:
+        servers:
+          - url: "http://{{ $name }}.cntr.gregrob.net:{{ $port }}"   # alias form
+{{- end }}
