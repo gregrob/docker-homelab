@@ -807,3 +807,6 @@ lpr:
 classification:
   bird:
     enabled: false
+auth:
+  trusted_proxies:
+    - 10.24.17.32
