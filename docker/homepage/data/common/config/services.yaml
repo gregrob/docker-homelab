@@ -67,23 +67,23 @@
 - Compute & Storage:    
     - Atlantis:
         icon: proxmox.png    
-        href: &proxmox_atlantis_url https://atlantis.mgmt.gregrob.net:8006/
+        href: &proxmox_atlantis_url https://atlantis.gregrob.net/
         description: Proxmox cluster node
-        siteMonitor: *proxmox_atlantis_url
+        siteMonitor: &proxmox_atlantis_direct_url https://atlantis.cntr.gregrob.net:8006/
         statusStyle: "dot"
 
     - Eldorado:
         icon: proxmox.png    
-        href: &proxmox_eldorado_url https://eldorado.mgmt.gregrob.net:8006/
+        href: &proxmox_eldorado_url https://eldorado.gregrob.net/
         description: Proxmox cluster node
-        siteMonitor: *proxmox_eldorado_url
+        siteMonitor: &proxmox_eldorado_direct_url https://eldorado.cntr.gregrob.net:8006/
         statusStyle: "dot"
 
     - Petra:
         icon: proxmox.png    
-        href: &proxmox_petra_url https://petra.mgmt.gregrob.net:8006/
+        href: &proxmox_petra_url https://petra.gregrob.net/
         description: Proxmox cluster node
-        siteMonitor: *proxmox_petra_url
+        siteMonitor: &proxmox_petra_direct_url https://petra.cntr.gregrob.net:8006/
         statusStyle: "dot"
 
     - Backup Server:
