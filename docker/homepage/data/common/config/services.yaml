@@ -322,13 +322,13 @@
 
     - Frigate:
         icon: frigate.png
-        href: &frigate_home_url https://frigate.home.gregrob.net:8971/
+        href: &frigate_home_url https://frigate.gregrob.net/
         description: NVR and object detection
-        siteMonitor: &frigate_apps_url http://frigate.apps.gregrob.net:5000/
+        siteMonitor: &frigate_apps_direct_url http://frigate.cntr.gregrob.net:5000/
         statusStyle: "dot"
         widget:
             type: frigate
-            url: *frigate_apps_url
+            url: *frigate_apps_direct_url
             enableRecentEvents: true
             username: homepage
             password: "{{HOMEPAGE_VAR_FRIGATE_HOMEPAGE_USER_PASSWORD}}"
