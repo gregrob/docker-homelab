@@ -24,11 +24,14 @@ services:
       - frigate-net
 
     ports:
-      # Authenticated UI (Bound strictly to eth1 / ui interface. Authenticated UI and API access without TLS. Reverse proxies should use this port.)
-      - "${ENV_HOST_IP_FRIGATE_UI:?ui ip required}:8971:8971"
+      
+      # Authenticated API & UI (Authenticated UI and API access without TLS - Reverse proxies should use this port)
+      # (Bound strictly to eth0 / apps interface)
+      - "${ENV_HOST_IP_FRIGATE_APPS:?ui ip required}:8971:8971"
 
-      # Unauthenticated API & UI Relay (Bound strictly to eth0 / api interface)
-      - "${ENV_HOST_IP_FRIGATE_API:?api ip required}:5000:5000"
+      # Unauthenticated API & UI
+      # (Bound strictly to eth0 / apps interface)
+      - "${ENV_HOST_IP_FRIGATE_APPS:?api ip required}:5000:5000"
 
       # RTSP & WebRTC Feeds (Exposed on ALL interfaces)
       - "8554:8554"     # RTSP feeds
