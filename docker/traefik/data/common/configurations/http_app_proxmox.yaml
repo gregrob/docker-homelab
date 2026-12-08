@@ -1,0 +1,31 @@
+# =============================================================================
+# Proxmox nodes - proxmox-001/002/003.gregrob.net
+# Templated: add a node by adding "name" "port" to the dict below.
+#
+# Notes:
+#  - The Proxmox UI is HTTPS on 8006 with a self-signed certificate, so the
+#    backend is https and uses serversTransport insecure-backend.
+#  - Console (noVNC/xterm.js) uses WebSockets; Traefik passes them through.
+# =============================================================================
+{{ $instances := dict "atlantis" "8006" "eldorado" "8006" "petra" "8006" }}
+http:
+  routers:
+{{- range $name, $port := $instances }}
+    {{ $name }}:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`{{ $name }}.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: {{ $name }}
+{{- end }}
+
+  services:
+{{- range $name, $port := $instances }}
+    {{ $name }}:
+      loadBalancer:
+        serversTransport: insecure-backend     # self-signed Proxmox certificate
+        servers:
+          - url: "https://{{ $name }}.cntr.gregrob.net:{{ $port }}"   # alias form
+{{- end }}
