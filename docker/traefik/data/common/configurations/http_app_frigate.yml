@@ -1,0 +1,21 @@
+# =============================================================================
+# frigate - frigate.gregrob.net
+# =============================================================================
+http:
+  routers:
+    frigate:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`frigate.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: frigate
+
+  services:
+    frigate:
+      loadBalancer:
+        serversTransport: insecure-backend     # backend HTTPS uses a self-signed cert with a different name; skip verify (this service only)
+        servers:
+          - url: "https://frigate.cntr.gregrob.net:8971/" # alias form
+        passHostHeader: true
