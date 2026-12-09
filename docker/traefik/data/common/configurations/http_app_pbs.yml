@@ -1,0 +1,21 @@
+# =============================================================================
+# proxmox backup server - pbs.gregrob.net
+# =============================================================================
+http:
+  routers:
+    pbs:
+      entryPoints:
+        - "https-local"                        # internal only - do NOT add https-public
+      rule: "Host(`pbs.gregrob.net`)"
+      middlewares:
+        - internal-app                         # internal-sso later (Authentik)
+      tls: {}                                  # wildcard certificate, from http_certificates.yml
+      service: pbs
+
+  services:
+    pbs:
+      loadBalancer:
+        serversTransport: insecure-backend     # self-signed pbs certificate
+        servers:
+          - url: "https://pbs.cntr.gregrob.net:8007/" # alias form
+        passHostHeader: true
