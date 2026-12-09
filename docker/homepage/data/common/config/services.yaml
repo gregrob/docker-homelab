@@ -88,9 +88,9 @@
 
     - Backup Server:
         icon: proxmox-backup-server.png    
-        href: &proxmox_backup_server_url https://pbs.mgmt.gregrob.net:8007/
+        href: &proxmox_backup_server_url https://pbs.gregrob.net/
         description: VM and container backup target
-        siteMonitor: *proxmox_backup_server_url
+        siteMonitor: &proxmox_backup_server_direct_url https://pbs.cntr.gregrob.net:8007/
         statusStyle: "dot"
     
     - Flashstor NAS:
