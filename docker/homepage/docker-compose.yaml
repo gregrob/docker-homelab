@@ -56,6 +56,42 @@ services:
 
       #- /var/run/docker.sock:/var/run/docker.sock # (optional) For docker integrations, see alternative methods
 
+  homepage-iot:
+    image:          ghcr.io/gethomepage/homepage:${ENV_HOMEPAGE_VERSION:?homepage version required}
+    container_name: homepage-iot
+    restart:        unless-stopped
+
+    networks:
+      - homepage-net
+    
+    ports:
+      - 82:3000
+
+    environment:
+      PUID: ${ENV_DOCKER_UID:?err}
+      PGID: ${ENV_DOCKER_GID:?err}
+
+      # While using internally only - allow all hosts
+      HOMEPAGE_ALLOWED_HOSTS: "*"
+
+    volumes:
+      - ./data/common/config-iot:/app/config
+      - ./data/host/log-iot:/app/log
+
+      # Shared media
+      - ./data/common/images:/app/public/images:ro
+      - ./data/common/icons:/app/public/icons:ro
+
+      # Reuse the following from the main homepage instance
+      - ./data/common/config/bookmarks.yaml:/app/config/bookmarks.yaml:ro
+      - ./data/common/config/custom.css:/app/config/custom.css:ro
+      - ./data/common/config/custom.js:/app/config/custom.js:ro
+      - ./data/common/config/docker.yaml:/app/config/docker.yaml:ro
+      - ./data/common/config/kubernetes.yaml:/app/config/kubernetes.yaml:ro
+      - ./data/common/config/proxmox.yaml:/app/config/proxmox.yaml:ro
+      - ./data/common/config/settings.yaml:/app/config/settings.yaml:ro
+      - ./data/common/config/widgets.yaml:/app/config/widgets.yaml:ro
+
 networks:
   homepage-net:
     name: homepage-net
