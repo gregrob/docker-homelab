@@ -4,7 +4,7 @@
 # Each instance needs DNS: <name>.cntr.gregrob.net (CNAME chain to the host) and
 # HOMEPAGE_ALLOWED_HOSTS=<name>.gregrob.net on that container.
 # =============================================================================
-{{ $instances := dict "homepage" "80" "homepage-prv" "90" }}
+{{ $instances := dict "homepage" "80" "homepage-iot" "82" "homepage-prv" "90" }}
 http:
   routers:
 {{- range $name, $port := $instances }}
