@@ -182,10 +182,17 @@
         siteMonitor: &wikijs_direct_url http://wiki.cntr.gregrob.net:81/
         statusStyle: "dot"
 
-    - Homepage:
-        icon: homepage.png
+    - IoT:
+        icon: /icons/iot.png
+        href: &homepage_iot_url https://homepage-iot.gregrob.net/
+        description: IoT dashboard
+        siteMonitor: &homepage_iot_direct_url http://homepage-iot.cntr.gregrob.net:82/
+        statusStyle: "dot"
+
+    - Confidential:
+        icon: /icons/private.png
         href: &homepage_prv_url https://homepage-prv.gregrob.net/
-        description: Private dashboard
+        description: Confidential dashboard
         siteMonitor: &homepage_prv_direct_url http://homepage-prv.cntr.gregrob.net:90/
         statusStyle: "dot"
 
