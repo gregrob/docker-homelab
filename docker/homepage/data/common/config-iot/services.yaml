@@ -2,17 +2,126 @@
 # For configuration options and examples, please see:
 # https://gethomepage.dev/configs/services/
 
-- My First Group:
-    - My First Service:
-        href: http://localhost/
-        description: Homepage is awesome
+- Cameras:
+    - Front:
+        - Frontyard:
+            icon: unifi-protect.png
+            href: &frontyard_ipcam_url https://frontyard.ipcam.gregrob.net/login
+            siteMonitor: *frontyard_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G4 Pro
+        - Driveway:
+            icon: unifi-protect.png
+            href: &driveway_ipcam_url https://driveway.ipcam.gregrob.net/login
+            siteMonitor: *driveway_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G4 Pro
+        - Frontdoor:
+            icon: unifi-protect.png
+            href: &frontdoor_ipcam_url https://frontdoor.ipcam.gregrob.net/login
+            siteMonitor: *frontdoor_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G6 Turret
+    - Sides:
+        - Courtyard:
+            icon: unifi-protect.png
+            href: &courtyard_ipcam_url https://courtyard.ipcam.gregrob.net/login
+            siteMonitor: *courtyard_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G4 Pro
+        - Alfresco:
+            icon: unifi-protect.png
+            href: &alfresco_ipcam_url https://alfresco.ipcam.gregrob.net/login
+            siteMonitor: *alfresco_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G3 Dome
+        - Sideback:
+            icon: unifi-protect.png
+            href: &sideback_ipcam_url https://sideback.ipcam.gregrob.net/login
+            siteMonitor: *sideback_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G4 Pro
+        - Sidedoor:
+            icon: unifi-protect.png
+            href: &sidedoor_ipcam_url https://sidedoor.ipcam.gregrob.net/login
+            siteMonitor: *sidedoor_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G6 Turret
+        - Sidefront:
+            icon: unifi-protect.png
+            href: &sidefront_ipcam_url https://sidefront.ipcam.gregrob.net/login
+            siteMonitor: *sidefront_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G4 Pro
+    - Back:
+        - Backyard:
+            icon: unifi-protect.png
+            href: &backyard_ipcam_url https://backyard.ipcam.gregrob.net/login
+            siteMonitor: *backyard_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G4 Pro
+        - Wetlands:
+            icon: unifi-protect.png
+            href: &wetlands_ipcam_url https://wetlands.ipcam.gregrob.net/login
+            siteMonitor: *wetlands_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G4 Pro
+    - Inside:
+        - Garage:
+            icon: unifi-protect.png
+            href: &garage_ipcam_url https://garage.ipcam.gregrob.net/login
+            siteMonitor: *garage_ipcam_url
+            statusStyle: "dot"   
+            description: Ubiquiti G3 Pro
+        - Theatre:
+            icon: unifi-protect.png
+            href: &theatre_ipcam_url https://theatre.ipcam.gregrob.net/login
+            siteMonitor: *theatre_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G4 Instant
+        - Server Room:
+            icon: unifi-protect.png
+            href: &serverroom_ipcam_url https://serverroom.ipcam.gregrob.net/login
+            siteMonitor: *serverroom_ipcam_url
+            statusStyle: "dot"
+            description: Ubiquiti G3 Dome
 
-- My Second Group:
-    - My Second Service:
-        href: http://localhost/
-        description: Homepage is the best
-
-- My Third Group:
-    - My Third Service:
-        href: http://localhost/
-        description: Homepage is 😎
+- HVAC:
+    - Downstairs:
+        - Office:
+            icon: /icons/faikin.png
+            href: http://off-faikin.iot.gregrob.net/
+            ping: off-faikin.iot.gregrob.net
+            statusStyle: "dot"
+            description: Daikin Alira X 2.5kW
+        - Family:
+            icon: /icons/faikin.png
+            href: http://fam-faikin.iot.gregrob.net/
+            ping: fam-faikin.iot.gregrob.net
+            statusStyle: "dot"
+            description: Daikin XL Premium 8.5kW
+    - Upstairs:
+        - Theatre:
+            icon: /icons/faikin.png
+            href: http://the-faikin.iot.gregrob.net/
+            ping: the-faikin.iot.gregrob.net
+            statusStyle: "dot"
+            description: Daikin Alira X 6.0kW
+        - Guest Bedroom:
+            icon: /icons/faikin.png
+            href: http://gbr-faikin.iot.gregrob.net/
+            ping: gbr-faikin.iot.gregrob.net
+            statusStyle: "dot"
+            description: Daikin Alira X 2.5kW
+        - Finns Bedroom:
+            icon: /icons/faikin.png
+            href: http://fbr-faikin.iot.gregrob.net/
+            ping: fbr-faikin.iot.gregrob.net
+            statusStyle: "dot"
+            description: Daikin Alira X 2.5kW
+        - Master Bedroom:
+            icon: /icons/faikin.png
+            href: http://mbr-faikin.iot.gregrob.net/
+            ping: mbr-faikin.iot.gregrob.net
+            statusStyle: "dot"
+            description: Daikin Alira X 5.0kW
