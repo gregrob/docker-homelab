@@ -14,7 +14,8 @@ load_container_env() {
     echo "--------------------------------------------------" 
 
     #export_var ENV_DOCKHAND_VERSION "v1.0.56"
-    export_var ENV_DOCKHAND_VERSION "v1.0.59"
+    #export_var ENV_DOCKHAND_VERSION "v1.0.59"
+    export_var ENV_DOCKHAND_VERSION "v1.0.61"
 
     echo ""
 }
