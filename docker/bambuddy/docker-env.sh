@@ -25,7 +25,8 @@ load_container_env() {
     #export_var ENV_BAMBUDDY_VERSION "1.2.5.5"
     #export_var ENV_BAMBUDDY_VERSION "1.2.5.6"
     #export_var ENV_BAMBUDDY_VERSION "1.2.5.7"
-    export_var ENV_BAMBUDDY_VERSION "1.3.2"
+    #export_var ENV_BAMBUDDY_VERSION "1.3.2"
+    export_var ENV_BAMBUDDY_VERSION "1.4.0"
 
     echo ""
 }
