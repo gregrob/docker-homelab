@@ -19,14 +19,16 @@ load_container_env() {
     #export_var ENV_OLLAMA_VERSION "0.35.0"
     #export_var ENV_OLLAMA_VERSION "0.35.1"
     #export_var ENV_OLLAMA_VERSION "0.40.9"
-    export_var ENV_OLLAMA_VERSION "0.40.18"
+    #export_var ENV_OLLAMA_VERSION "0.40.18"
+    export_var ENV_OLLAMA_VERSION "0.40.25"
 
     #export_var ENV_OPEN_WEBUI_VERSION "0.9.6"
     #export_var ENV_OPEN_WEBUI_VERSION "0.11.1"
     #export_var ENV_OPEN_WEBUI_VERSION "v0.11.3"
     #export_var ENV_OPEN_WEBUI_VERSION "v0.11.4"
     #export_var ENV_OPEN_WEBUI_VERSION "v0.12.3"
-    export_var ENV_OPEN_WEBUI_VERSION "v0.13.5"
+    #export_var ENV_OPEN_WEBUI_VERSION "v0.13.5"
+    export_var ENV_OPEN_WEBUI_VERSION "v0.14.3"
 
     echo ""
 }
