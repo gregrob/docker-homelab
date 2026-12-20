@@ -24,7 +24,8 @@ load_container_env() {
     #export_var ENV_DOCKER_VOLUME_BACKUP_VERSION "v2.49.0"
     #export_var ENV_DOCKER_VOLUME_BACKUP_VERSION "v2.49.1"
     #export_var ENV_DOCKER_VOLUME_BACKUP_VERSION "v2.49.3"
-    export_var ENV_DOCKER_VOLUME_BACKUP_VERSION "v2.50.2"
+    #export_var ENV_DOCKER_VOLUME_BACKUP_VERSION "v2.50.2"
+    export_var ENV_DOCKER_VOLUME_BACKUP_VERSION "v2.51.0"
 
     echo ""
     echo "Please run 'docker exec docker-volume-backup backup' to perform an immediate manual backup"
