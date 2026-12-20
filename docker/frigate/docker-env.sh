@@ -31,7 +31,8 @@ load_container_env() {
     #export_var ENV_FRIGATE_VERSION "0.17.2"
     #export_var ENV_FRIGATE_VERSION "0.18.0"
     #export_var ENV_FRIGATE_VERSION "0.18.2"
-    export_var ENV_FRIGATE_VERSION "0.18.3"
+    #export_var ENV_FRIGATE_VERSION "0.18.3"
+    export_var ENV_FRIGATE_VERSION "0.18.4"
 
     echo ""
 }
