@@ -29,7 +29,8 @@ load_container_env() {
     #export_var ENV_HOMEPAGE_VERSION "v2.3.0"
     #export_var ENV_HOMEPAGE_VERSION "v2.4.0"
     #export_var ENV_HOMEPAGE_VERSION "v2.6.0"
-    export_var ENV_HOMEPAGE_VERSION "v2.8.0"
+    #export_var ENV_HOMEPAGE_VERSION "v2.8.0"
+    export_var ENV_HOMEPAGE_VERSION "v2.10.0"
 
     echo ""
 }
