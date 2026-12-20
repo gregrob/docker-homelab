@@ -18,7 +18,8 @@ load_container_env() {
     export_secret ENV_TRAEFIK_CF_DNS_API_EMAIL "apps/traefik/traefik-cf-dns-api-email.secret.age"
     export_secret ENV_TRAEFIK_CF_DNS_API_TOKEN "apps/traefik/traefik-cf-dns-api-token.secret.age"
 
-    export_var ENV_TRAEFIK_VERSION "v3.8.0"
+    #export_var ENV_TRAEFIK_VERSION "v3.8.0"
+    export_var ENV_TRAEFIK_VERSION "v3.8.3"
 
     export_var ENV_WHOAMI_VERSION "v1.12.0"
 
