@@ -8,12 +8,7 @@ services:
   #                     https://github.com/linuxserver/docker-speedtest-tracker
   # ---------------------------------------------
   speedtest-tracker:
-    #image:          lscr.io/linuxserver/speedtest-tracker:1.15.0
-    #image:          lscr.io/linuxserver/speedtest-tracker:v1.15.0-ls171
-    #image:          lscr.io/linuxserver/speedtest-tracker:v1.15.0-ls173
-    #image:          lscr.io/linuxserver/speedtest-tracker:v1.15.0-ls174
-    #image:          lscr.io/linuxserver/speedtest-tracker:v1.15.1-ls177
-    image:          lscr.io/linuxserver/speedtest-tracker:v1.15.1-ls183
+    image:          lscr.io/linuxserver/speedtest-tracker:${ENV_SPEEDTEST_TRACKER_VERSION:?speedtest-tracker version required}
     container_name: speedtest-tracker
     restart:        unless-stopped
 

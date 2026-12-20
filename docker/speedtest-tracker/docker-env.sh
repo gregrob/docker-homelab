@@ -17,6 +17,14 @@ load_container_env() {
     export_secret ENV_SPEEDTEST_TRACKER_MAIL_PASSWORD "apps/speedtest-tracker/speedtest-tracker-mail-password.secret.age"
     export_secret ENV_SPEEDTEST_TRACKER_MAIL_FROM_ADDRESS "apps/speedtest-tracker/speedtest-tracker-mail-from-address.secret.age"
 
+    #export_var ENV_SPEEDTEST_TRACKER_VERSION "1.15.0"
+    #export_var ENV_SPEEDTEST_TRACKER_VERSION "v1.15.0-ls171"
+    #export_var ENV_SPEEDTEST_TRACKER_VERSION "v1.15.0-ls173"
+    #export_var ENV_SPEEDTEST_TRACKER_VERSION "v1.15.0-ls174"
+    #export_var ENV_SPEEDTEST_TRACKER_VERSION "v1.15.1-ls177"
+    #export_var ENV_SPEEDTEST_TRACKER_VERSION "v1.15.1-ls183"
+    export_var ENV_SPEEDTEST_TRACKER_VERSION "v1.15.3-ls187"
+
     echo ""
 }
 
