@@ -8,14 +8,13 @@ http:
         - "https-local"                        # internal only - do NOT add https-public
       rule: "Host(`authentik.gregrob.net`)"
       middlewares:
-        - internal-app                         # internal-sso later (Authentik)
+        - internal-app                         # never internal-sso: this IS the login page
       tls: {}                                  # wildcard certificate, from http_certificates.yml
       service: authentik
 
   services:
     authentik:
       loadBalancer:
-        serversTransport: insecure-backend     # backend HTTPS uses a self-signed cert with a different name; skip verify (this service only) 
         servers:
           - url: "http://authentik.cntr.gregrob.net:9000" # alias form
         passHostHeader: true

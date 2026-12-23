@@ -13,7 +13,7 @@ http:
         - "https-local"                        # internal only - do NOT add https-public
       rule: "Host(`{{ $name }}.gregrob.net`)"
       middlewares:
-        - internal-app                         # internal-sso later (Authentik)
+        - internal-sso                         # internal-sso with authentik
       tls: {}                                  # wildcard certificate, from http_certificates.yml
       service: {{ $name }}
 {{- end }}
