@@ -14,6 +14,10 @@ load_container_env() {
 
     export_secret ENV_AUTHENTIK_SECRET_KEY "apps/authentik/authentik-secret-key.secret.age"
 
+    export_secret ENV_AUTHENTIK_EMAIL_USERNAME "apps/authentik/authentik-email-username.secret.age"
+    export_secret ENV_AUTHENTIK_EMAIL_PASSWORD "apps/authentik/authentik-email-password.secret.age"
+    export_secret ENV_AUTHENTIK_EMAIL_FROM "apps/authentik/authentik-email-from.secret.age"
+
     echo "--------------------------------------------------"
     echo "Setting up environment with container versions ..."
     echo "--------------------------------------------------" 

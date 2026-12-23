@@ -25,6 +25,13 @@ x-authentik: &authentik
     AUTHENTIK_SECRET_KEY: ${ENV_AUTHENTIK_SECRET_KEY:?secret key required}
     AUTHENTIK_WEB__BASE_URL: https://authentik.gregrob.net
 
+    AUTHENTIK_EMAIL__HOST: smtp.gmail.com
+    AUTHENTIK_EMAIL__PORT: 587
+    AUTHENTIK_EMAIL__USERNAME: "${ENV_AUTHENTIK_EMAIL_USERNAME:?email username required}"
+    AUTHENTIK_EMAIL__PASSWORD: "${ENV_AUTHENTIK_EMAIL_PASSWORD:?email password required}"
+    AUTHENTIK_EMAIL__USE_TLS: "true"
+    AUTHENTIK_EMAIL__FROM: "${ENV_AUTHENTIK_EMAIL_FROM:?email from address required}"
+
 services:
   # ------------------------------------------------
   # Setup postgres
