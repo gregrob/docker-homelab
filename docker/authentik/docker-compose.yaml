@@ -7,6 +7,24 @@ x-postgres-db:       &postgres-db       authentik
 x-postgres-user:     &postgres-user     "${ENV_AUTHENTIK_POSTGRES_USER:?database username required}"
 x-postgres-password: &postgres-password "${ENV_AUTHENTIK_POSTGRES_PASSWORD:?database password required}"
 
+x-authentik: &authentik
+  image: ghcr.io/goauthentik/server:${ENV_AUTHENTIK_VERSION:?authentik version required}
+  restart: unless-stopped
+  shm_size: 512mb
+  depends_on:
+    postgres:
+      condition: service_healthy
+  volumes:
+    - &vol-data ./data/host/authentik/data:/data
+    - &vol-templates ./data/host/authentik/custom-templates:/templates
+  environment: &authentik-env
+    AUTHENTIK_POSTGRESQL__HOST: postgres
+    AUTHENTIK_POSTGRESQL__NAME: *postgres-db
+    AUTHENTIK_POSTGRESQL__USER: *postgres-user
+    AUTHENTIK_POSTGRESQL__PASSWORD: *postgres-password
+    AUTHENTIK_SECRET_KEY: ${ENV_AUTHENTIK_SECRET_KEY:?secret key required}
+    AUTHENTIK_WEB__BASE_URL: https://authentik.gregrob.net
+
 services:
   # ------------------------------------------------
   # Setup postgres
@@ -46,6 +64,66 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+
+  # ------------------------------------------------
+  # Setup authentik-permissions-fixer
+  #
+  # One-shot container that sets ownership on authentiks
+  # folders before it starts.
+  #
+  # Authentik's image runs as the baked-in 1000:1000.
+  # ------------------------------------------------
+  authentik-permissions-fixer:
+    image:          alpine:${ENV_ALPINE_VERSION:?alpine version required}
+    container_name: authentik-permissions-fixer
+
+    network_mode:   none
+
+    volumes:
+      - ./data/host/authentik:/fix/authentik
+
+    # -mindepth 1 leaves out the starting folder and applies to everything under it
+    command: find /fix/authentik -mindepth 1 -exec chown 1000:1000 {} +
+
+  # ------------------------------------------------
+  # Setup authentik
+  #
+  # https://hub.docker.com/_/postgres
+  # ------------------------------------------------
+  authentik-server:
+    <<: *authentik
+    container_name: authentik-server
+
+    networks:
+      - authentik-net
+      - authentik-db-net
+
+    ports:
+      - "9000:9000"
+    
+    environment:
+      <<: *authentik-env
+      # Only trust X-Forwarded-* from the local Docker networks (Traefik)
+      AUTHENTIK_LISTEN__TRUSTED_PROXY_CIDRS: 127.0.0.0/8,172.16.0.0/12
+    
+    command: server
+
+  authentik-worker:
+    <<: *authentik
+    container_name: authentik-worker
+
+    # authentik-net gives the worker outbound access (email etc.)
+    networks:
+      - authentik-net
+      - authentik-db-net
+
+    volumes:
+      - *vol-data
+      - *vol-templates
+      - ./data/host/authentik/certs:/certs
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    command: worker
 
 networks:
   authentik-net:

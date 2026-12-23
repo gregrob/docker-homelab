@@ -12,11 +12,17 @@ load_container_env() {
     export_secret ENV_AUTHENTIK_POSTGRES_USER "apps/authentik/authentik-postgres-user.secret.age"
     export_secret ENV_AUTHENTIK_POSTGRES_PASSWORD "apps/authentik/authentik-postgres-password.secret.age"
 
+    export_secret ENV_AUTHENTIK_SECRET_KEY "apps/authentik/authentik-secret-key.secret.age"
+
     echo "--------------------------------------------------"
     echo "Setting up environment with container versions ..."
     echo "--------------------------------------------------" 
 
     export_var ENV_POSTGRES_VERSION "18.7-alpine3.25"
+    
+    export_var ENV_ALPINE_VERSION "3.25.1"
+
+    export_var ENV_AUTHENTIK_VERSION "2026.11.1"
 
     echo ""
 }

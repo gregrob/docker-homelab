@@ -11,7 +11,13 @@ _wip/
 
 # authentik host specific
 docker/authentik/data/host/postgres/*
+docker/authentik/data/host/authentik/certs/*
+docker/authentik/data/host/authentik/custom-templates/*
+docker/authentik/data/host/authentik/data/*
 !docker/authentik/data/host/postgres/.gitkeep
+!docker/authentik/data/host/authentik/certs/.gitkeep
+!docker/authentik/data/host/authentik/custom-templates/.gitkeep
+!docker/authentik/data/host/authentik/data/.gitkeep
 
 # bambuddy host specific
 docker/bambuddy/data/host/data/*
