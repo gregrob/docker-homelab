@@ -9,6 +9,10 @@ temp/
 # Ignore work in progress folder
 _wip/
 
+# authentik host specific
+docker/authentik/data/host/postgres/*
+!docker/authentik/data/host/postgres/.gitkeep
+
 # bambuddy host specific
 docker/bambuddy/data/host/data/*
 docker/bambuddy/data/host/logs/*

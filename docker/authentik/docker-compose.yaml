@@ -1,0 +1,57 @@
+---
+
+# ------------------------------------------------
+# YAML Anchors: Shared database parameters
+# ------------------------------------------------
+x-postgres-db:       &postgres-db       authentik
+x-postgres-user:     &postgres-user     "${ENV_AUTHENTIK_POSTGRES_USER:?database username required}"
+x-postgres-password: &postgres-password "${ENV_AUTHENTIK_POSTGRES_PASSWORD:?database password required}"
+
+services:
+  # ------------------------------------------------
+  # Setup postgres
+  #
+  # https://hub.docker.com/_/postgres
+  # ------------------------------------------------
+  postgres:
+    image:          docker.io/library/postgres:${ENV_POSTGRES_VERSION:?postgres version required}
+    container_name: wiki-postgres
+    restart:        unless-stopped
+
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+
+    networks:
+      - authentik-db-net
+
+    # Run as host admin user so mounts are owned by it (needs ENV_DOCKER_UID/GID in .env)
+    # NOTE: log shows "chmod: /var/run/postgresql: Operation not permitted" - harmless,
+    #       the entrypoint can't chmod as non-root, the socket is still created.
+    user: "${ENV_DOCKER_UID:?admin user id required}:${ENV_DOCKER_GID:?admin group id required}"
+
+    environment:
+      POSTGRES_DB: *postgres-db
+      POSTGRES_USER: *postgres-user
+      POSTGRES_PASSWORD: *postgres-password
+
+    volumes:
+      - ./data/host/postgres:/var/lib/postgresql
+
+      # initdb needs the uid to resolve in /etc/passwd
+      - /etc/passwd:/etc/passwd:ro
+
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  authentik-net:
+    name: authentik-net
+    driver: bridge
+  authentik-db-net:
+    name: authentik-db-net
+    driver: bridge
+    internal: true
