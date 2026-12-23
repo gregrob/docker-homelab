@@ -160,6 +160,18 @@
         siteMonitor: &whoami_health_url https://whoami.gregrob.net/health
         statusStyle: "dot"
 
+    - Authentik:
+        icon: authentik.png
+        href: &authentik_url https://authentik.gregrob.net/
+        description: Identity provider and single sign-on
+        siteMonitor: &authentik_direct_url http://authentik.cntr.gregrob.net:9000
+        statusStyle: "dot"
+        widget:
+            type: authentik
+            url: *authentik_direct_url
+            key: "{{HOMEPAGE_VAR_AUTHENTIK_KEY}}"
+            version: 2
+
     - WireGuard Easy:
         icon: wireguard.png
         href: &wireguard_easy_url https://wireguard.gregrob.net/
